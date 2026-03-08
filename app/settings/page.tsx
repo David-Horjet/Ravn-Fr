@@ -1,14 +1,14 @@
 import React from 'react';
-import { useAppDispatch, useAppSelector } from '@/store';
 import { toggleTheme } from '@/store/slices/uiSlice';
 import { logout } from '@/store/slices/authSlice';
 import { useNavigate } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { PageContainer } from '@/components/shared/PageContainer';
 import { SectionHeader } from '@/components/shared/SectionHeader';
-import { RavnCard } from '@/components/ui/RavnCard';
-import { RavnButton } from '@/components/ui/RavnButton';
 import { SunIcon, MoonIcon } from '@heroicons/react/24/outline';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 
 const Settings: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -28,7 +28,7 @@ const Settings: React.FC = () => {
 
         <div className="space-y-6">
           {/* Appearance */}
-          <RavnCard padding="lg">
+          <Card padding="lg">
             <h3 className="text-h3 mb-4">Appearance</h3>
             <div className="flex items-center justify-between">
               <div>
@@ -50,10 +50,10 @@ const Settings: React.FC = () => {
                 )}
               </button>
             </div>
-          </RavnCard>
+          </Card>
 
           {/* Account */}
-          <RavnCard padding="lg">
+          <Card padding="lg">
             <h3 className="text-h3 mb-4">Account</h3>
             <div className="space-y-4">
               <div className="flex items-center justify-between py-2 border-b border-border">
@@ -65,21 +65,21 @@ const Settings: React.FC = () => {
                 <span className="text-sm text-text-primary">Solana Devnet</span>
               </div>
             </div>
-          </RavnCard>
+          </Card>
 
           {/* Danger Zone */}
-          <RavnCard padding="lg" cutCorner={false}>
+          <Card padding="lg" cutCorner={false}>
             <h3 className="text-h3 mb-4 text-error">Danger Zone</h3>
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-text-primary font-medium">Sign out</p>
                 <p className="text-xs text-text-muted mt-0.5">Remove your session from this device</p>
               </div>
-              <RavnButton variant="danger" size="sm" onClick={handleLogout}>
+              <Button variant="danger" size="sm" onClick={handleLogout}>
                 Sign Out
-              </RavnButton>
+              </Button>
             </div>
-          </RavnCard>
+          </Card>
         </div>
       </PageContainer>
     </AppLayout>
