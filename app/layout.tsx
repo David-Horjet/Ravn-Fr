@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { useAppSelector } from "@/store";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,12 +23,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const sidebarOpen = useAppSelector(state => state.ui.sidebarOpen);
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <div className="flex h-screen overflow-hidden bg-background">
+          <Sidebar />
+          <div className={`flex flex-col flex-1 min-w-0 transition-all duration-200 ${sidebarOpen ? 'md:ml-60' : 'md:ml-16'}`}>
+            <TopBar />
+            <main className="flex-1 overflow-auto scrollbar-thin">
+              {children}
+            </main>
+          </div>
+        </div>
       </body>
     </html>
   );
