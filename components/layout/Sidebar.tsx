@@ -12,9 +12,10 @@ import {
   ChevronLeftIcon,
   PlusIcon,
 } from '@heroicons/react/24/outline';
+import Image from 'next/image';
 
 const navItems = [
-  { path: '/', icon: HomeIcon, label: 'Dashboard' },
+  { path: '/dashboard', icon: HomeIcon, label: 'Dashboard' },
   { path: '/agents/create', icon: PlusIcon, label: 'Create Agent' },
   { path: '/settings', icon: Cog6ToothIcon, label: 'Settings' },
 ];
@@ -47,9 +48,7 @@ export const Sidebar: React.FC = () => {
         {/* Logo */}
         <div className="flex items-center h-14 px-4 border-b border-border">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="h-8 w-8 rounded bg-primary flex items-center justify-center shrink-0">
-              <span className="text-primary-foreground font-bold text-sm">R</span>
-            </div>
+            <Image className='h-12 w-12' src={'/images/logos/ravn-white-nobg.png'} alt={'ravn-white-logo'} width={100} height={100} />
             {sidebarOpen && (
               <span className="text-lg font-bold text-text-primary tracking-tight truncate">
                 Ravn
