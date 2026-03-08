@@ -1,8 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppSelector } from '@/store';
-import { SectionHeader } from '@/components/shared/SectionHeader';
-import { EmptyState } from '@/components/shared/EmptyState';
 import { AgentCard } from '@/components/agents/AgentCard';
 import { AgentCardSkeleton } from '@/components/ui/RavnSkeleton';
 import { RavnButton } from '@/components/ui/RavnButton';
