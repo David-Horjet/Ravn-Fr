@@ -7,6 +7,11 @@ import { PageContainer } from '@/components/shared/PageContainer';
 import { SectionHeader } from '@/components/shared/SectionHeader';
 import { STRATEGY_PRESETS, RISK_PRESETS } from '@/lib/constants';
 import { useAppDispatch } from '@/store/hooks';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Slider } from '@/components/ui/slider';
+import { Tooltip } from '@/components/ui/tooltip';
 
 type Template = 'conservative' | 'balanced' | 'aggressive';
 

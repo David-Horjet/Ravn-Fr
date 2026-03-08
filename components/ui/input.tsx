@@ -39,4 +39,4 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
   }
 );
 
-RavnInput.displayName = 'RavnInput';
+Input.displayName = 'RavnInput';
