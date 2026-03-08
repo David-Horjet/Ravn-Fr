@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import { toggleTheme } from '@/store/slices/uiSlice';
 import { logout } from '@/store/slices/authSlice';
