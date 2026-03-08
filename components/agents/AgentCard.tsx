@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { RavnCard } from '@/components/ui/RavnCard';
+import { Card } from '@/components/ui/Card';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import type { Agent } from '@/types';
 import { WalletIcon, ChartBarIcon } from '@heroicons/react/24/outline';
@@ -13,7 +13,7 @@ export const AgentCard: React.FC<AgentCardProps> = ({ agent }) => {
   const navigate = useNavigate();
 
   return (
-    <RavnCard hover onClick={() => navigate(`/agents/${agent.id}`)} padding="lg">
+    <Card hover onClick={() => navigate(`/agents/${agent.id}`)} padding="lg">
       <div className="flex items-start justify-between mb-4">
         <div className="min-w-0">
           <h3 className="text-sm font-semibold text-text-primary truncate">{agent.name}</h3>
@@ -39,6 +39,6 @@ export const AgentCard: React.FC<AgentCardProps> = ({ agent }) => {
         </span>
         <span className="text-xs font-medium text-primary">View →</span>
       </div>
-    </RavnCard>
+    </Card>
   );
 };
