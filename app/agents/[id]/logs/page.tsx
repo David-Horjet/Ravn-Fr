@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { useParams } from 'next/navigation';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageContainer } from '@/components/shared/PageContainer';
 import { SectionHeader } from '@/components/shared/SectionHeader';
 import { LogsTable } from '@/components/logs/LogsTable';
@@ -23,7 +22,6 @@ const AgentLogs: React.FC = () => {
   const { id } = useParams<{ id: string }>();
 
   return (
-    <AppLayout>
       <PageContainer>
         <SectionHeader
           title="Activity Logs"
@@ -31,7 +29,6 @@ const AgentLogs: React.FC = () => {
         />
         <LogsTable logs={MOCK_LOGS} />
       </PageContainer>
-    </AppLayout>
   );
 };
 

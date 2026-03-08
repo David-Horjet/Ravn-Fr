@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { addAgent, setCreating } from '@/store/slices/agentsSlice';
 import { addToast } from '@/store/slices/uiSlice';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageContainer } from '@/components/shared/PageContainer';
 import { SectionHeader } from '@/components/shared/SectionHeader';
 import { STRATEGY_PRESETS, RISK_PRESETS } from '@/lib/constants';
@@ -85,7 +84,6 @@ const CreateAgent: React.FC = () => {
   };
 
   return (
-    <AppLayout>
       <PageContainer maxWidth="md">
         <SectionHeader title="Create Agent" description="Configure your AI trading agent" />
 
@@ -161,7 +159,6 @@ const CreateAgent: React.FC = () => {
           </div>
         </form>
       </PageContainer>
-    </AppLayout>
   );
 };
 

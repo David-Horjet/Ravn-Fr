@@ -2,7 +2,6 @@ import React from 'react';
 import { toggleTheme } from '@/store/slices/uiSlice';
 import { logout } from '@/store/slices/authSlice';
 import { useRouter } from 'next/navigation';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageContainer } from '@/components/shared/PageContainer';
 import { SectionHeader } from '@/components/shared/SectionHeader';
 import { SunIcon, MoonIcon } from '@heroicons/react/24/outline';
@@ -22,7 +21,6 @@ const Settings: React.FC = () => {
   };
 
   return (
-    <AppLayout>
       <PageContainer maxWidth="md">
         <SectionHeader title="Settings" description="Manage your account and preferences" />
 
@@ -82,7 +80,6 @@ const Settings: React.FC = () => {
           </Card>
         </div>
       </PageContainer>
-    </AppLayout>
   );
 };
 

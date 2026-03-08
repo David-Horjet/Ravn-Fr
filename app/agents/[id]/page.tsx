@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { addToast, setModalOpen } from '@/store/slices/uiSlice';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageContainer } from '@/components/shared/PageContainer';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { LogsTable } from '@/components/logs/LogsTable';
