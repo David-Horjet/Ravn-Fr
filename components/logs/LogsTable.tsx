@@ -1,15 +1,12 @@
 import React, { useState } from 'react';
-import { StatusBadge } from '@/components/shared/StatusBadge';
-import { CopyToClipboard } from '@/components/shared/CopyToClipboard';
-import { RavnBadge } from '@/components/ui/RavnBadge';
-import { LogRowSkeleton } from '@/components/ui/RavnSkeleton';
-import { getExplorerTxUrl } from '@/lib/constants';
-import type { LogEntry, LogActionType, LogStatus } from '@/types';
+// import { StatusBadge } from '@/components/shared/StatusBadge';
 import {
   ArrowTopRightOnSquareIcon,
   ChevronDownIcon,
   FunnelIcon,
 } from '@heroicons/react/24/outline';
+import { LogActionType, LogEntry, LogStatus } from '@/types';
+import { CopyToClipboard } from '../shared/CopyToClipboard';
 
 interface LogsTableProps {
   logs: LogEntry[];
@@ -107,7 +104,7 @@ export const LogsTable: React.FC<LogsTableProps> = ({
                 <RavnBadge variant={actionTypeColors[log.actionType]}>
                   {actionTypeLabels[log.actionType]}
                 </RavnBadge>
-                <StatusBadge status={log.status} dot={false} />
+                {/* <StatusBadge status={log.status} dot={false} /> */}
                 <span className="text-xs text-text-secondary truncate">
                   {log.tokenIn && log.tokenOut
                     ? `${log.amountIn} ${log.tokenIn} → ${log.amountOut} ${log.tokenOut}`
