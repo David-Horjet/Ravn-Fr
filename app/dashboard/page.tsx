@@ -1,9 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppSelector } from '@/store';
-import { AgentCard } from '@/components/agents/AgentCard';
-import { AgentCardSkeleton } from '@/components/ui/RavnSkeleton';
-import { RavnButton } from '@/components/ui/RavnButton';
 import { PlusIcon, CpuChipIcon } from '@heroicons/react/24/outline';
 
 const MOCK_AGENTS = [

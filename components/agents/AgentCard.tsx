@@ -1,9 +1,9 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Card } from '@/components/ui/Card';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import type { Agent } from '@/types';
 import { WalletIcon, ChartBarIcon } from '@heroicons/react/24/outline';
+import { Card } from '../ui/card';
 
 interface AgentCardProps {
   agent: Agent;
