@@ -12,7 +12,7 @@ interface SliderProps {
   className?: string;
 }
 
-export const RavnSlider: React.FC<SliderProps> = ({
+export const Slider: React.FC<SliderProps> = ({
   label,
   value,
   onChange,
