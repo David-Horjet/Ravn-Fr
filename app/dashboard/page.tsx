@@ -1,7 +1,7 @@
 "use client"
 
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { useAppSelector } from '@/store/hooks';
 import { PlusIcon, CpuChipIcon } from '@heroicons/react/24/outline';
 import { AgentCard } from '@/components/agents/AgentCard';
@@ -62,7 +62,7 @@ const MOCK_AGENTS = [
 ];
 
 const Dashboard: React.FC = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { agents: storeAgents, loading } = useAppSelector(state => state.agents);
   const agents = storeAgents.length > 0 ? storeAgents : MOCK_AGENTS;
   const showEmpty = !loading && agents.length === 0;
@@ -92,7 +92,7 @@ const Dashboard: React.FC = () => {
           title="Agents"
           description="Your AI trading agents"
           action={
-            <Button onClick={() => navigate('/agents/create')} cutCorner>
+              <Button onClick={() => router.push('/agents/create')} cutCorner>
               <PlusIcon className="h-4 w-4" />
               Create Agent
             </Button>
@@ -109,7 +109,7 @@ const Dashboard: React.FC = () => {
             title="No agents yet"
             description="Create your first AI trading agent to get started."
             actionLabel="Create Agent"
-            onAction={() => navigate('/agents/create')}
+              onAction={() => router.push('/agents/create')}
           />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

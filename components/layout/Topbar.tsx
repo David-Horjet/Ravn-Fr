@@ -2,7 +2,7 @@ import React from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { toggleSidebar, toggleTheme } from '@/store/slices/uiSlice';
 import { logout } from '@/store/slices/authSlice';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Bars3Icon,
   SunIcon,
@@ -20,22 +20,22 @@ const routeTitles: Record<string, string> = {
 
 export const TopBar: React.FC = () => {
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const router = useRouter();
+  const pathname = usePathname();
   const theme = useAppSelector(state => state.ui.theme);
   const user = useAppSelector(state => state.auth.user);
 
-  const title = routeTitles[location.pathname]
-    || (location.pathname.includes('/agents/') && location.pathname.includes('/logs') ? 'Agent Logs'
-    : location.pathname.includes('/agents/') ? 'Agent Detail'
-    : location.pathname.includes('/wallet/create') ? 'Create Wallet'
-    : location.pathname.includes('/wallet/fund') ? 'Fund Wallet'
-    : location.pathname.includes('/wallet/withdraw') ? 'Withdraw'
+  const title = routeTitles[pathname]
+    || (pathname.includes('/agents/') && pathname.includes('/logs') ? 'Agent Logs'
+    : pathname.includes('/agents/') ? 'Agent Detail'
+    : pathname.includes('/wallet/create') ? 'Create Wallet'
+    : pathname.includes('/wallet/fund') ? 'Fund Wallet'
+    : pathname.includes('/wallet/withdraw') ? 'Withdraw'
     : 'Ravn');
 
   const handleLogout = () => {
     dispatch(logout());
-    navigate('/login');
+    router.push('/login');
   };
 
   return (

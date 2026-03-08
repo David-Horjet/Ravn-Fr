@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import type { Agent } from '@/types';
 import { WalletIcon, ChartBarIcon } from '@heroicons/react/24/outline';
@@ -10,10 +10,10 @@ interface AgentCardProps {
 }
 
 export const AgentCard: React.FC<AgentCardProps> = ({ agent }) => {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   return (
-    <Card hover onClick={() => navigate(`/agents/${agent.id}`)} padding="lg">
+    <Card hover onClick={() => router.push(`/agents/${agent.id}`)} padding="lg">
       <div className="flex items-start justify-between mb-4">
         <div className="min-w-0">
           <h3 className="text-sm font-semibold text-text-primary truncate">{agent.name}</h3>

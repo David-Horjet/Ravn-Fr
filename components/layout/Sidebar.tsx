@@ -1,5 +1,6 @@
 import React from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useAppSelector, useAppDispatch } from '@/store/hooks';
 import { toggleSidebar } from '@/store/slices/uiSlice';
 import {
@@ -21,7 +22,7 @@ const navItems = [
 export const Sidebar: React.FC = () => {
   const dispatch = useAppDispatch();
   const sidebarOpen = useAppSelector(state => state.ui.sidebarOpen);
-  const location = useLocation();
+  const pathname = usePathname();
 
   return (
     <>
@@ -67,13 +68,13 @@ export const Sidebar: React.FC = () => {
         <nav className="flex-1 py-3 px-2 space-y-0.5 overflow-y-auto scrollbar-thin">
           {navItems.map(item => {
             const isActive = item.path === '/'
-              ? location.pathname === '/'
-              : location.pathname.startsWith(item.path);
+              ? pathname === '/'
+              : pathname.startsWith(item.path);
 
             return (
-              <NavLink
+              <Link
                 key={item.path}
-                to={item.path}
+                href={item.path}
                 className={`
                   flex items-center gap-3 px-3 py-2 rounded text-sm font-medium
                   transition-colors duration-100
@@ -85,7 +86,7 @@ export const Sidebar: React.FC = () => {
               >
                 <item.icon className="h-5 w-5 shrink-0" />
                 {sidebarOpen && <span className="truncate">{item.label}</span>}
-              </NavLink>
+              </Link>
             );
           })}
         </nav>
