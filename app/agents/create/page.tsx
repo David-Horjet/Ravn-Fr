@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { addAgent, setCreating } from '@/store/slices/agentsSlice';
 import { addToast } from '@/store/slices/uiSlice';
 import { AppLayout } from '@/components/layout/AppLayout';
@@ -18,7 +18,7 @@ type Template = 'conservative' | 'balanced' | 'aggressive';
 
 const CreateAgent: React.FC = () => {
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const [name, setName] = useState('');
   const [template, setTemplate] = useState<Template>('balanced');
@@ -76,7 +76,7 @@ const CreateAgent: React.FC = () => {
       const agent = await api.post<any>('/agents', payload);
       dispatch(addAgent(agent));
       dispatch(addToast({ type: 'success', message: `Agent "${name}" created` }));
-      navigate(`/agents/${agent.id}`);
+      router.push(`/agents/${agent.id}`);
     } catch (err: any) {
       dispatch(addToast({ type: 'error', message: err.message || 'Failed to create agent' }));
     } finally {
@@ -152,7 +152,7 @@ const CreateAgent: React.FC = () => {
           </Card>
 
           <div className="flex justify-end gap-3">
-            <Button type="button" variant="secondary" onClick={() => navigate('/')}>
+            <Button type="button" variant="secondary" onClick={() => router.push('/dashboard')}>
               Cancel
             </Button>
             <Button type="submit" loading={loading} cutCorner size="lg" disabled={!name.trim()}>

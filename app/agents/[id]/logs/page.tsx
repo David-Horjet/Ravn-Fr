@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'next/navigation';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { PageContainer } from '@/components/shared/PageContainer';
 import { SectionHeader } from '@/components/shared/SectionHeader';

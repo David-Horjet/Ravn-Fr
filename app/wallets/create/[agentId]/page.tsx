@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useRouter } from 'next/navigation';
 import { addToast } from '@/store/slices/uiSlice';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { PageContainer } from '@/components/shared/PageContainer';
@@ -11,7 +11,7 @@ import { useAppDispatch } from '@/store/hooks';
 
 const CreateWallet: React.FC = () => {
   const { agentId } = useParams<{ agentId: string }>();
-  const navigate = useNavigate();
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const [loading, setLoading] = useState(false);
 
@@ -21,7 +21,7 @@ const CreateWallet: React.FC = () => {
       // await api.post(`/agents/${agentId}/wallet`);
       await new Promise(r => setTimeout(r, 1500));
       dispatch(addToast({ type: 'success', message: 'Wallet created successfully' }));
-      navigate(`/agents/${agentId}`);
+      router.push(`/agents/${agentId}`);
     } catch (err: any) {
       dispatch(addToast({ type: 'error', message: err.message || 'Failed to create wallet' }));
     } finally {

@@ -1,7 +1,7 @@
 "use client";  
 
 import React, { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useRouter } from 'next/navigation';
 import { addToast } from '@/store/slices/uiSlice';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { PageContainer } from '@/components/shared/PageContainer';
@@ -14,7 +14,7 @@ import { useAppDispatch } from '@/store/hooks';
 
 const WithdrawFunds: React.FC = () => {
   const { agentId } = useParams<{ agentId: string }>();
-  const navigate = useNavigate();
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const [destination, setDestination] = useState('');
   const [amount, setAmount] = useState('');
@@ -28,7 +28,7 @@ const WithdrawFunds: React.FC = () => {
     try {
       await new Promise(r => setTimeout(r, 1500));
       dispatch(addToast({ type: 'success', message: `Withdrawal of ${amount} SOL completed` }));
-      navigate(`/agents/${agentId}`);
+      router.push(`/agents/${agentId}`);
     } catch (err: any) {
       dispatch(addToast({ type: 'error', message: err.message || 'Withdrawal failed' }));
     } finally {
@@ -73,7 +73,7 @@ const WithdrawFunds: React.FC = () => {
               </div>
 
               <div className="flex gap-3 pt-2">
-                <Button type="button" variant="secondary" fullWidth onClick={() => navigate(-1)}>
+                <Button type="button" variant="secondary" fullWidth onClick={() => router.back()}>
                   Cancel
                 </Button>
                 <Button

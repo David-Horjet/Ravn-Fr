@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { addToast, setModalOpen } from '@/store/slices/uiSlice';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { PageContainer } from '@/components/shared/PageContainer';
@@ -49,7 +50,7 @@ const MOCK_LOGS: LogEntry[] = [
 
 const AgentDetail: React.FC = () => {
     const { id } = useParams<{ id: string }>();
-    const navigate = useNavigate();
+    const router = useRouter();
     const dispatch = useAppDispatch();
     const [activeTab, setActiveTab] = useState('overview');
     const [confirmModal, setConfirmModal] = useState<'pause' | 'delete' | null>(null);
@@ -60,7 +61,7 @@ const AgentDetail: React.FC = () => {
     const handleAction = (action: 'pause' | 'resume' | 'delete') => {
         if (action === 'delete') {
             dispatch(addToast({ type: 'success', message: `Agent "${agent.name}" deleted` }));
-            navigate('/');
+            router.push('/dashboard');
         } else {
             dispatch(addToast({ type: 'success', message: `Agent ${action === 'pause' ? 'paused' : 'resumed'}` }));
         }
@@ -88,7 +89,7 @@ const AgentDetail: React.FC = () => {
                             <PlayIcon className="h-4 w-4" /> Resume
                         </Button>
                     )}
-                    <Link to={`/agents/${id}/logs`}>
+                    <Link href={`/agents/${id}/logs`}>
                         <Button variant="secondary" size="sm">
                             <DocumentTextIcon className="h-4 w-4" /> All Logs
                         </Button>
@@ -121,10 +122,10 @@ const AgentDetail: React.FC = () => {
                                     lastUpdated={agent.updatedAt}
                                 />
                                 <div className="flex gap-2">
-                                    <Link to={`/wallet/fund/${id}`} className="flex-1">
+                                    <Link href={`/wallet/fund/${id}`} className="flex-1">
                                         <Button variant="outline" size="sm" fullWidth>Fund</Button>
                                     </Link>
-                                    <Link to={`/wallet/withdraw/${id}`} className="flex-1">
+                                    <Link href={`/wallet/withdraw/${id}`} className="flex-1">
                                         <Button variant="secondary" size="sm" fullWidth>Withdraw</Button>
                                     </Link>
                                 </div>
@@ -132,7 +133,7 @@ const AgentDetail: React.FC = () => {
                         ) : (
                             <Card padding="lg">
                                 <p className="text-secondary mb-3">No wallet assigned</p>
-                                <Link to={`/wallet/create/${id}`}>
+                                <Link href={`/wallet/create/${id}`}>
                                     <Button cutCorner size="sm" fullWidth>Create Wallet</Button>
                                 </Link>
                             </Card>

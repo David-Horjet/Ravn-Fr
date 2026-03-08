@@ -1,7 +1,7 @@
 import React from 'react';
 import { toggleTheme } from '@/store/slices/uiSlice';
 import { logout } from '@/store/slices/authSlice';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { PageContainer } from '@/components/shared/PageContainer';
 import { SectionHeader } from '@/components/shared/SectionHeader';
@@ -12,13 +12,13 @@ import { Card } from '@/components/ui/card';
 
 const Settings: React.FC = () => {
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+  const router = useRouter();
   const theme = useAppSelector(state => state.ui.theme);
   const user = useAppSelector(state => state.auth.user);
 
   const handleLogout = () => {
     dispatch(logout());
-    navigate('/login');
+    router.push('/login');
   };
 
   return (
