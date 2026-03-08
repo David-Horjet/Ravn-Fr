@@ -2,6 +2,12 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppSelector } from '@/store';
 import { PlusIcon, CpuChipIcon } from '@heroicons/react/24/outline';
+import { AgentCard } from '@/components/agents/AgentCard';
+import { EmptyState } from '@/components/shared/EmptyState';
+import { PageContainer } from '@/components/shared/PageContainer';
+import { SectionHeader } from '@/components/shared/SectionHeader';
+import { AgentCardSkeleton } from '@/components/ui/skeleton';
+import { Button } from '@/components/ui/button';
 
 const MOCK_AGENTS = [
   {
@@ -84,10 +90,10 @@ const Dashboard: React.FC = () => {
           title="Agents"
           description="Your AI trading agents"
           action={
-            <RavnButton onClick={() => navigate('/agents/create')} cutCorner>
+            <Button onClick={() => navigate('/agents/create')} cutCorner>
               <PlusIcon className="h-4 w-4" />
               Create Agent
-            </RavnButton>
+            </Button>
           }
         />
 

@@ -14,14 +14,37 @@ export interface Toast {
   duration?: number;
 }
 
-const getInitialTheme = (): 'light' | 'dark' => {
-  const stored = localStorage.getItem('ravn_theme');
-  if (stored === 'dark' || stored === 'light') return stored;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+// Helper functions for safe browser-only access
+const getStoredTheme = (): 'light' | 'dark' | null => {
+  if (typeof window !== 'undefined') {
+    const stored = localStorage.getItem('ravn_theme');
+    if (stored === 'dark' || stored === 'light') return stored;
+  }
+  return null;
 };
 
+const getSystemTheme = (): 'light' | 'dark' => {
+  if (typeof window !== 'undefined') {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  return 'light'; // Default for SSR
+};
+
+const setStoredTheme = (theme: 'light' | 'dark'): void => {
+  if (typeof window !== 'undefined') {
+    localStorage.setItem('ravn_theme', theme);
+  }
+};
+
+const applyThemeToDocument = (theme: 'light' | 'dark'): void => {
+  if (typeof window !== 'undefined') {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }
+};
+
+// Initial state without browser API dependencies (SSR-safe)
 const initialState: UiState = {
-  theme: getInitialTheme(),
+  theme: 'light', // Will be hydrated on client
   sidebarOpen: true,
   toasts: [],
   modalOpen: null,
@@ -31,15 +54,21 @@ const uiSlice = createSlice({
   name: 'ui',
   initialState,
   reducers: {
+    // Hydrate theme from localStorage and system preferences (client-side only)
+    hydrateTheme(state) {
+      const stored = getStoredTheme();
+      state.theme = stored || getSystemTheme();
+      applyThemeToDocument(state.theme);
+    },
     toggleTheme(state) {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('ravn_theme', state.theme);
-      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      setStoredTheme(state.theme);
+      applyThemeToDocument(state.theme);
     },
     setTheme(state, action: PayloadAction<'light' | 'dark'>) {
       state.theme = action.payload;
-      localStorage.setItem('ravn_theme', action.payload);
-      document.documentElement.classList.toggle('dark', action.payload === 'dark');
+      setStoredTheme(action.payload);
+      applyThemeToDocument(action.payload);
     },
     toggleSidebar(state) {
       state.sidebarOpen = !state.sidebarOpen;
@@ -60,7 +89,7 @@ const uiSlice = createSlice({
 });
 
 export const {
-  toggleTheme, setTheme, toggleSidebar, setSidebarOpen,
+  hydrateTheme, toggleTheme, setTheme, toggleSidebar, setSidebarOpen,
   addToast, removeToast, setModalOpen,
 } = uiSlice.actions;
 export default uiSlice.reducer;

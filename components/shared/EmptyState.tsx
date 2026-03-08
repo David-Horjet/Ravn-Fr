@@ -1,6 +1,6 @@
 import React from 'react';
-import { RavnButton } from '@/components/ui/RavnButton';
 import { CpuChipIcon } from '@heroicons/react/24/outline';
+import { Button } from '../ui/button';
 
 interface EmptyStateProps {
   icon?: React.ReactNode;
@@ -25,9 +25,9 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       <h3 className="text-h3 mb-2">{title}</h3>
       <p className="text-secondary max-w-sm mb-6">{description}</p>
       {actionLabel && onAction && (
-        <RavnButton onClick={onAction} cutCorner>
+        <Button onClick={onAction} cutCorner>
           {actionLabel}
-        </RavnButton>
+        </Button>
       )}
     </div>
   );

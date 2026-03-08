@@ -2,12 +2,31 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { AuthState, User } from '@/types';
 import { JWT_STORAGE_KEY } from '@/lib/constants';
 
-const token = localStorage.getItem(JWT_STORAGE_KEY);
+// Helper to safely access localStorage (client-side only)
+const getStoredToken = (): string | null => {
+  if (typeof window !== 'undefined') {
+    return localStorage.getItem(JWT_STORAGE_KEY);
+  }
+  return null;
+};
 
+const setStoredToken = (token: string): void => {
+  if (typeof window !== 'undefined') {
+    localStorage.setItem(JWT_STORAGE_KEY, token);
+  }
+};
+
+const removeStoredToken = (): void => {
+  if (typeof window !== 'undefined') {
+    localStorage.removeItem(JWT_STORAGE_KEY);
+  }
+};
+
+// Initial state without localStorage dependency (SSR-safe)
 const initialState: AuthState = {
   user: null,
-  token,
-  isAuthenticated: !!token,
+  token: null,
+  isAuthenticated: false,
   loading: false,
   error: null,
 };
@@ -16,6 +35,14 @@ const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
+    // Hydrate auth state from localStorage (client-side only)
+    hydrate(state) {
+      const token = getStoredToken();
+      if (token) {
+        state.token = token;
+        state.isAuthenticated = true;
+      }
+    },
     loginStart(state) {
       state.loading = true;
       state.error = null;
@@ -26,7 +53,7 @@ const authSlice = createSlice({
       state.isAuthenticated = true;
       state.loading = false;
       state.error = null;
-      localStorage.setItem(JWT_STORAGE_KEY, action.payload.token);
+      setStoredToken(action.payload.token);
     },
     loginFailure(state, action: PayloadAction<string>) {
       state.loading = false;
@@ -38,7 +65,7 @@ const authSlice = createSlice({
       state.isAuthenticated = false;
       state.loading = false;
       state.error = null;
-      localStorage.removeItem(JWT_STORAGE_KEY);
+      removeStoredToken();
     },
     setUser(state, action: PayloadAction<User>) {
       state.user = action.payload;
@@ -49,5 +76,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { loginStart, loginSuccess, loginFailure, logout, setUser, clearError } = authSlice.actions;
+export const { hydrate, loginStart, loginSuccess, loginFailure, logout, setUser, clearError } = authSlice.actions;
 export default authSlice.reducer;

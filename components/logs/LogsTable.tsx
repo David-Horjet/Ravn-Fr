@@ -8,6 +8,8 @@ import {
 import { LogActionType, LogEntry, LogStatus } from '@/types';
 import { CopyToClipboard } from '../shared/CopyToClipboard';
 import { Badge } from '../ui/badge';
+import { LogRowSkeleton } from '../ui/skeleton';
+import { getExplorerTxUrl } from '@/lib/constants';
 
 interface LogsTableProps {
   logs: LogEntry[];
