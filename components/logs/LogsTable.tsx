@@ -7,6 +7,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { LogActionType, LogEntry, LogStatus } from '@/types';
 import { CopyToClipboard } from '../shared/CopyToClipboard';
+import { Badge } from '../ui/badge';
 
 interface LogsTableProps {
   logs: LogEntry[];
@@ -101,9 +102,9 @@ export const LogsTable: React.FC<LogsTableProps> = ({
                 className="grid grid-cols-[100px_80px_1fr_140px_40px] gap-2 px-4 py-2.5 border-b border-border hover:bg-surface-hover transition-colors cursor-pointer items-center"
                 onClick={() => setExpandedId(expandedId === log.id ? null : log.id)}
               >
-                <RavnBadge variant={actionTypeColors[log.actionType]}>
+                <Badge variant={actionTypeColors[log.actionType]}>
                   {actionTypeLabels[log.actionType]}
-                </RavnBadge>
+                </Badge>
                 {/* <StatusBadge status={log.status} dot={false} /> */}
                 <span className="text-xs text-text-secondary truncate">
                   {log.tokenIn && log.tokenOut

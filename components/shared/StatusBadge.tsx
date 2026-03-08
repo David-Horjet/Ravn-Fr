@@ -1,6 +1,6 @@
 import React from 'react';
-import { RavnBadge } from '@/components/ui/RavnBadge';
 import type { AgentStatus, LogStatus } from '@/types';
+import { Badge } from '../ui/badge';
 
 const statusConfig: Record<AgentStatus | LogStatus, { variant: 'success' | 'error' | 'warning' | 'info' | 'default'; label: string }> = {
   active: { variant: 'success', label: 'Active' },
@@ -22,8 +22,8 @@ interface StatusBadgeProps {
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, dot = true }) => {
   const config = statusConfig[status] || { variant: 'default' as const, label: status };
   return (
-    <RavnBadge variant={config.variant} dot={dot}>
+    <Badge variant={config.variant} dot={dot}>
       {config.label}
-    </RavnBadge>
+    </Badge>
   );
 };
