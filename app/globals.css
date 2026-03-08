@@ -7,7 +7,7 @@
 
   /* Backgrounds */
   --background: #fafafa;
-  --foreground: #121212;
+  --foreground: #010300;
   --surface: #ffffff;
   --surface-hover: #f5f5f5;
   --surface-active: #ededed;
@@ -59,14 +59,14 @@
 }
 
 .dark {
-  --background: #0d0d0d;
+  --background: #03070a;
   --foreground: #ededed;
-  --surface: #171717;
-  --surface-hover: #1f1f1f;
-  --surface-active: #262626;
+  --surface: #07090d;
+  --surface-hover: #07090d;
+  --surface-active: #07090d;
 
-  --primary: #34d399;
-  --primary-hover: #4ade9a;
+  --primary: #5ec217;
+  --primary-hover: #539722;
   --primary-foreground: #ffffff;
   --primary-muted: #162a21;
 
@@ -75,8 +75,8 @@
   --text-muted: #6b6b6b;
   --text-inverse: #121212;
 
-  --border: #292929;
-  --border-hover: #3d3d3d;
+  --border: #121413;
+  --border-hover: #121413;
   --border-focus: #34d399;
 
   --success: #22c55e;

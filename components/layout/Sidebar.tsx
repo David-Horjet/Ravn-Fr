@@ -38,7 +38,7 @@ export const Sidebar: React.FC = () => {
       <aside
         className={`
           fixed top-0 left-0 z-40 h-full
-          bg-surface border-r border-border
+          bg-background border-r border-border
           flex flex-col
           transition-all duration-200 ease-out
           ${sidebarOpen ? 'w-60' : 'w-16'}
