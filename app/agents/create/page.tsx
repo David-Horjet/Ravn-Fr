@@ -12,6 +12,7 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Slider } from '@/components/ui/slider';
 import { Tooltip } from '@/components/ui/tooltip';
+import { api } from '@/lib/api';
 
 type Template = 'conservative' | 'balanced' | 'aggressive';
 
