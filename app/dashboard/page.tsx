@@ -1,7 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppSelector } from '@/store';
-import { AppLayout } from '@/components/layout/AppLayout';
 import { PageContainer } from '@/components/shared/PageContainer';
 import { SectionHeader } from '@/components/shared/SectionHeader';
 import { EmptyState } from '@/components/shared/EmptyState';
@@ -70,7 +69,6 @@ const Dashboard: React.FC = () => {
   const totalBalance = agents.reduce((sum, a) => sum + (a.walletBalance || 0), 0);
 
   return (
-    <AppLayout>
       <PageContainer>
         {/* Stats Row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
@@ -119,7 +117,6 @@ const Dashboard: React.FC = () => {
           </div>
         )}
       </PageContainer>
-    </AppLayout>
   );
 };
 
