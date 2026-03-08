@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './Topbar';
-import { useAppDispatch, useAppSelector } from '@/store';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { ToastContainer } from '../ui/toast';
 
 interface AppLayoutProps {

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAppSelector } from '@/store';
+import { useAppSelector } from '@/store/hooks';
 import { PlusIcon, CpuChipIcon } from '@heroicons/react/24/outline';
 import { AgentCard } from '@/components/agents/AgentCard';
 import { EmptyState } from '@/components/shared/EmptyState';

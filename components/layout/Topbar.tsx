@@ -1,5 +1,5 @@
 import React from 'react';
-import { useAppDispatch, useAppSelector } from '@/store';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { toggleSidebar, toggleTheme } from '@/store/slices/uiSlice';
 import { logout } from '@/store/slices/authSlice';
 import { useNavigate, useLocation } from 'react-router-dom';

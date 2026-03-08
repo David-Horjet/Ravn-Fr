@@ -1,5 +1,5 @@
 import React from 'react';
-import { useAppSelector, useAppDispatch } from '@/store';
+import { useAppSelector, useAppDispatch } from '@/store/hooks';
 import { removeToast } from '@/store/slices/uiSlice';
 import {
   CheckCircleIcon,
