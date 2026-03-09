@@ -21,7 +21,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
         // Redirect to login if not authenticated and not on public pages
         const publicPages = ['/login'];
         if (!isAuthenticated && !publicPages.includes(pathname)) {
-            router.push('/login');
+            // router.push('/login');
         }
     }, [isAuthenticated, pathname, router]);
 
