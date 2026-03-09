@@ -15,15 +15,10 @@ export function PrivyProvider({ children }: { children: ReactNode }) {
     <PrivyProviderBase
       appId={privyAppId}
       config={{
-        // Customize the login experience
-        loginMethods: ['email', 'wallet', 'google', 'twitter'],
+        loginMethods: ['email'],
         appearance: {
           theme: 'dark',
-          accentColor: '#676FFF',
-        },
-        // Enable embedded wallets
-        embeddedWallets: {
-          createOnLogin: 'users-without-wallets',
+          accentColor: '#5ec217',
         },
       }}
     >
